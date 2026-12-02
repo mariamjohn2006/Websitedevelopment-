@@ -1,0 +1,198 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVault | Appointments</title>
+
+    <style>
+/* MEDIVAULT APPOINTMENT BOOKING PAGE */
+
+body.appointments-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #F0ECF8;
+    font-family: Arial, sans-serif;
+    color: #302744;
+    display: block;
+}
+
+.appointments-page header {
+    background: #FFFFFF;
+    padding: 22px 6%;
+    box-shadow: 0 3px 12px rgba(48,39,68,0.08);
+}
+
+.appointments-page main {
+    width: 90%;
+    max-width: 750px;
+    margin: 40px auto;
+}
+
+.appointments-page h1,
+.appointments-page h2 {
+    color: #302744;
+}
+
+.appointments-page p {
+    color: #756B85;
+    line-height: 1.6;
+}
+
+.appointments-page form {
+    background: #FFFFFF;
+    padding: 30px;
+    border: 1px solid #DED6EC;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(48,39,68,0.06);
+}
+
+.appointments-page label {
+    display: block;
+    margin: 16px 0 8px;
+    color: #302744;
+    font-weight: bold;
+}
+
+.appointments-page input,
+.appointments-page select,
+.appointments-page textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #DED6EC;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.appointments-page textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.appointments-page button {
+    margin-top: 20px;
+    padding: 13px 25px;
+    background: #087F8C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.appointments-page button:hover {
+    background: #06636D;
+}
+
+@media (max-width: 550px) {
+    .appointments-page form {
+        padding: 20px;
+    }
+
+    .appointments-page main {
+        width: 92%;
+    }
+}
+</style>
+
+
+
+    
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <h1>MediVault</h1>
+
+        <p>Appointment Management</p>
+
+        <a href="dashboard.html">Back to Dashboard</a>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+
+            <h2>Book an Appointment</h2>
+
+            <p>Schedule your consultation with a healthcare professional.</p>
+
+        </section>
+
+        <section class="dashboard-card appointment-form">
+
+            <form id="appointmentForm">
+
+                <label for="patientName">Patient Name</label>
+                <input
+                    type="text"
+                    id="patientName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="doctorName">Select Doctor</label>
+                <select id="doctorName" required>
+                    <option value="">Choose a doctor</option>
+                    <option value="Dr. Anjali Menon">Dr. Anjali Menon - Cardiologist</option>
+                    <option value="Dr. Rahul Nair">Dr. Rahul Nair - Dermatologist</option>
+                    <option value="Dr. Meera Thomas">Dr. Meera Thomas - Pediatrician</option>
+                    <option value="Dr. Arjun Vinod">Dr. Arjun Vinod- Oncologist</option>
+                    <option value="Dr. Athul Ajayan">Dr. Athul Ajayan- Pshyciatrist</option>
+
+                </select>
+
+                <label for="appointmentDate">Appointment Date</label>
+                <input
+                    type="date"
+                    id="appointmentDate"
+                    required
+                >
+
+                <label for="appointmentTime">Appointment Time</label>
+                <input
+                    type="time"
+                    id="appointmentTime"
+                    required
+                >
+
+                <label for="reason">Reason for Visit</label>
+                <textarea
+                    id="reason"
+                    rows="4"
+                    placeholder="Enter the reason for your appointment"
+                    required
+                ></textarea>
+
+                <button type="submit">Book Appointment</button><br><br>
+
+            </form>
+
+        </section>
+
+        <section class="welcome-section">
+            <h2>Appointment Information</h2>
+            <p>
+                Please check your selected date and time before
+                submitting your appointment request.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MediVault. All rights reserved.</p>
+    </footer>
+
+    <script src="portal.js"></script>
+
+</body>
+
+</html>
+

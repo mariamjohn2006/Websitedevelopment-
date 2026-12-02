@@ -1,0 +1,106 @@
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f4f5, #d2e6e9);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main login container */
+.login-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login box */
+.login-box {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* MediVault heading */
+.login-box h1 {
+    color: #17354b;
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Tagline */
+.login-box p {
+    color: #087f8c;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Welcome heading */
+.login-box h2 {
+    color: #17354b;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Form labels */
+.login-box label {
+    display: block;
+    color: #17354b;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Input fields */
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd9dc;
+    border-radius: 7px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+/* Input focus effect */
+.login-box input:focus {
+    outline: none;
+    border-color: #087f8c;
+}
+
+/* Login button */
+.login-box button {
+    width: 100%;
+    padding: 13px;
+    background-color: #087f8c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Button hover effect */
+.login-box button:hover {
+    background-color: #065f68;
+}
+
+/* Small screen adjustment */
+@media (max-width: 480px) {
+    .login-box {
+        padding: 25px;
+    }
+}

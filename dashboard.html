@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVault | Dashboard</title>
+
+    <style>
+/* MEDIVAULT PATIENT DASHBOARD */
+
+body.dashboard-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #745aa8;
+    font-family: Arial, sans-serif;
+    color: #302744;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.dashboard-header {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(48,39,68,0.08);
+}
+
+.dashboard-header h1 {
+    color: #302744;
+    margin: 0 0 5px;
+}
+
+.dashboard-header p {
+    color: #756B85;
+    margin: 0;
+}
+
+#logoutBtn {
+    background: #087F8C;
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.dashboard-container {
+    width: 88%;
+    max-width: 1200px;
+    margin: 40px auto;
+    flex: 1;
+}
+
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+    color: #302744;
+    font-size: 28px;
+}
+
+.welcome-section p {
+    color: #756B85;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border: 1px solid #DED6EC;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(48,39,68,0.06);
+    transition: 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(48,39,68,0.12);
+}
+
+.dashboard-card h3 {
+    color: #302744;
+}
+
+.dashboard-card p {
+    color: #756B85;
+    line-height: 1.6;
+}
+
+.dashboard-card a {
+    color: #087F8C;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-card a:hover {
+    text-decoration: underline;
+}
+
+body.dashboard-page footer {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    color: #756B85;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 850px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .dashboard-header {
+        padding: 18px 5%;
+    }
+
+    .dashboard-container {
+        width: 90%;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h2 {
+        font-size: 24px;
+    }
+}
+</style>
+
+
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <h1>MediVault</h1>
+
+        <p>Your Health, Securely Stored</p>
+
+        <button id="logoutBtn">Logout</button>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+
+            <h2>Welcome to MediVault!</h2>
+
+            <p>Your personal health management dashboard.</p><br><br>
+
+        </section>
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Find Doctors</h3>
+                <p>Search for doctors based on your medical needs.</p>
+                <a href="doctors.html">Explore Doctors</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Appointments</h3>
+                <p>View and manage your appointments.</p>
+                <a href="appointments.html">View Appointments</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Health Timeline</h3>
+                <p>Keep track of your medical history.</p>
+                <a href="timeline.html">View Timeline</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Prescriptions</h3>
+                <p>Access your prescription information.</p>
+                <a href="prescriptions.html">View Prescriptions</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Medical Documents</h3>
+                <p>View and manage your health reports.</p>
+                <a href="documents.html">View Documents</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MediVault. All rights reserved.</p>
+    </footer>
+
+    <script src="portal.js"></script>
+
+</body>
+
+</html>
+

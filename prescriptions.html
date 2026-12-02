@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVault | Prescriptions</title>
+
+
+ <style>
+/* MEDIVAULT PRESCRIPTIONS PAGE */
+
+body.prescriptions-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #F0ECF8;
+    font-family: Arial, sans-serif;
+    color: #302744;
+    display: block;
+}
+
+.prescriptions-page header {
+    background: #FFFFFF;
+    padding: 22px 6%;
+    box-shadow: 0 3px 12px rgba(48,39,68,0.08);
+}
+
+.prescriptions-page main {
+    width: 88%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.prescriptions-page h1,
+.prescriptions-page h2,
+.prescriptions-page h3 {
+    color: #302744;
+}
+
+.prescriptions-page p {
+    color: #756B85;
+    line-height: 1.6;
+}
+
+.prescriptions-page .prescription-card {
+    background: #FFFFFF;
+    padding: 25px;
+    margin: 20px 0;
+    border: 1px solid #DED6EC;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(48,39,68,0.06);
+}
+
+.prescriptions-page table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #FFFFFF;
+}
+
+.prescriptions-page th,
+.prescriptions-page td {
+    padding: 14px;
+    border: 1px solid #DED6EC;
+    text-align: left;
+}
+
+.prescriptions-page th {
+    background: #E5F3F3;
+    color: #302744;
+}
+
+.prescriptions-page td {
+    color: #756B85;
+}
+
+.prescriptions-page tr:hover {
+    background: #F8F6FC;
+}
+
+@media (max-width: 650px) {
+    .prescriptions-page main {
+        width: 94%;
+    }
+
+    .prescriptions-page table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .prescriptions-page th,
+    .prescriptions-page td {
+        padding: 10px;
+    }
+}
+</style>
+
+
+
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <h1>MediVault</h1>
+
+        <p>Your Digital Prescription Records</p>
+
+        <a href="dashboard.html">Back to Dashboard</a>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+
+            <h2>My Prescriptions</h2>
+
+            <p>View your prescribed medicines and medical instructions.</p>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h3>Prescription Details</h3>
+
+            <p><strong>Doctor:</strong> Dr. Anjali Menon</p>
+
+            <p><strong>Date:</strong> 25 November 2026</p>
+
+            <p><strong>Patient:</strong> Sample Patient</p>
+
+            <hr>
+
+            <h3>Prescribed Medicines</h3>
+
+            <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                <tr>
+                    <th>Medicine Name</th>
+                    <th>Dosage</th>
+                    <th>Instructions</th>
+                </tr>
+
+                <tr>
+                    <td>Medicine A</td>
+                    <td>1 tablet</td>
+                    <td>As directed by doctor</td>
+                </tr>
+
+                <tr>
+                    <td>Medicine B</td>
+                    <td>1 tablet</td>
+                    <td>As directed by doctor</td>
+                </tr>
+
+            </table>
+
+            <br>
+
+            <h3>Doctor's Instructions</h3>
+
+            <p>
+                Follow the dosage and instructions provided by your
+                healthcare professional. Consult your doctor if you
+                have any questions.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MediVault. All rights reserved.</p>
+    </footer>
+
+    <script src="portal.js"></script>
+
+</body>
+
+</html>
+

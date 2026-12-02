@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MEDIVAULT | FIND DOCTORS </title>
+
+<style>
+/* MEDIVAULT FIND DOCTORS PAGE */
+
+body.doctors-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #F0ECF8;
+    font-family: Arial, sans-serif;
+    color: #302744;
+    display: block;
+}
+
+.doctors-page header {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 3px 12px rgba(48,39,68,0.08);
+}
+
+.doctors-page header h1 {
+    color: #302744;
+    margin: 0;
+}
+
+.doctors-page header p {
+    color: #756B85;
+    margin: 5px 0 0;
+}
+
+.doctors-page header a {
+    color: #087F8C;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.doctors-page main {
+    width: 88%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.doctors-page main h2 {
+    color: #302744;
+    font-size: 28px;
+}
+
+.doctors-page main p {
+    color: #756B85;
+    line-height: 1.6;
+}
+
+.doctors-page input {
+    padding: 13px;
+    width: 300px;
+    max-width: 65%;
+    border: 1px solid #DED6EC;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.doctors-page button {
+    padding: 13px 22px;
+    background: #087F8C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.doctors-page button:hover {
+    background: #06636D;
+}
+
+.doctors-page .doctor-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.doctors-page .doctor-card {
+    background: #FFFFFF;
+    padding: 28px;
+    border: 1px solid #DED6EC;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(48,39,68,0.06);
+    transition: 0.3s ease;
+}
+
+.doctors-page .doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(48,39,68,0.12);
+}
+
+.doctors-page .doctor-card h3 {
+    color: #302744;
+    font-size: 21px;
+}
+
+.doctors-page .doctor-card a {
+    color: #087F8C;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .doctors-page .doctor-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .doctors-page .doctor-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .doctors-page header {
+        flex-wrap: wrap;
+    }
+
+    .doctors-page main {
+        width: 90%;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <h1>MEDIVAULT</h1>
+
+        <p>FIND THE RIGHT DOCTOR OF YOUR HEALTH</p>
+
+        <a href="dashboard.html">BACK TO DASHBOARD</a>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+
+            <h2>Find Doctors</h2>
+
+            <p>Search for healthcare professionals based on your needs.</p>
+
+        </section>
+
+        <section class="doctor-search">
+
+            <input
+                type="text"
+                id="doctorSearch"
+                placeholder="Search by doctor name or specialty"
+            >
+
+            <button type="button" onclick="searchDoctors()">
+                Search
+            </button><br><br>
+
+        </section>
+
+        <section class="dashboard-cards" id="doctorList">
+
+            <div class="dashboard-card doctor-card">
+                <h3>Dr. Anjali Menon</h3>
+                <p>Specialty: Cardiologist</p>
+                <p>Experience: 10 Years</p>
+                <a href="doctor-profile.html">View Profile</a>
+            </div>
+
+            <div class="dashboard-card doctor-card">
+                <h3>Dr. Rahul Nair</h3>
+                <p>Specialty: Dermatologist</p>
+                <p>Experience: 8 Years</p>
+                <a href="doctor-profile.html">View Profile</a>
+            </div>
+
+            <div class="dashboard-card doctor-card">
+                <h3>Dr. Meera Thomas</h3>
+                <p>Specialty: Pediatrician</p>
+                <p>Experience: 12 Years</p>
+                <a href="doctor-profile.html">View Profile</a>
+            </div>
+
+            <div class="dashboard-card doctor-card">
+                <h3>Dr. Arjun Vinod</h3>
+                <p>Specialty: Oncologist</p>
+                <p>Experience: 5 Years</p>
+                <a href="doctor-profile.html">View Profile</a>
+            </div>
+
+            <div class="dashboard-card doctor-card">
+                <h3>Dr. Athul Ajayan</h3>
+                <p>Specialty: Pshyciatrist</p>
+                <p>Experience: 20 Years</p>
+                <a href="doctor-profile.html">View Profile</a>
+            </div>
+
+
+
+        </section>
+
+    </main>
+
+    <script src="portal.js"></script>
+
+</body>
+
+</html>
+

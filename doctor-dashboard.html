@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVault | Doctor Dashboard</title>
+
+    <style>
+/* DOCTOR DASHBOARD */
+
+body.doctor-dashboard-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #F0ECF8;
+    font-family: Arial, sans-serif;
+    color: #302744;
+    display: block;
+}
+
+.doctor-dashboard-page header {
+    background: #FFFFFF;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(48,39,68,0.08);
+}
+
+.doctor-dashboard-page main {
+    width: 88%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.doctor-dashboard-page h1,
+.doctor-dashboard-page h2,
+.doctor-dashboard-page h3 {
+    color: #302744;
+}
+
+.doctor-dashboard-page p {
+    color: #756B85;
+    line-height: 1.6;
+}
+
+.doctor-dashboard-page .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.doctor-dashboard-page .dashboard-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border: 1px solid #DED6EC;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(48,39,68,0.06);
+    transition: 0.3s;
+}
+
+.doctor-dashboard-page .dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.doctor-dashboard-page .dashboard-card a {
+    color: #087F8C;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.doctor-dashboard-page button {
+    padding: 11px 22px;
+    background: #087F8C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.doctor-dashboard-page button:hover {
+    background: #06636D;
+}
+
+@media(max-width: 800px) {
+    .doctor-dashboard-page .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .doctor-dashboard-page .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-dashboard-page main {
+        width: 90%;
+    }
+}
+</style>
+
+
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <h1>MediVault</h1>
+
+        <p>Doctor Dashboard</p>
+
+        <a href="dashboard.html">Back to Main Dashboard</a>
+
+        <button id="logoutBtn">Logout</button>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+
+            <h2>Welcome, Doctor!</h2>
+
+            <p>Manage your appointments and patient records.</p>
+
+        </section>
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Today's Appointments</h3>
+                <p>5 scheduled appointments</p>
+                <a href="appointments.html">View Appointments</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Patient Records</h3>
+                <p>Access patient health information.</p>
+                <a href="timeline.html">View Health Records</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Prescriptions</h3>
+                <p>Review prescription information.</p>
+                <a href="prescriptions.html">View Prescriptions</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Medical Documents</h3>
+                <p>Access available patient reports.</p>
+                <a href="documents.html">View Documents</a>
+            </div>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h2>Upcoming Appointments</h2>
+
+            <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Appointment Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>Arun Kumar</td>
+                    <td>10:00 AM</td>
+                    <td>General Check-up</td>
+                    <td>Scheduled</td>
+                </tr>
+
+                <tr>
+                    <td>Priya Thomas</td>
+                    <td>11:30 AM</td>
+                    <td>Follow-up</td>
+                    <td>Scheduled</td>
+                </tr>
+
+                <tr>
+                    <td>Rahul Das</td>
+                    <td>02:00 PM</td>
+                    <td>Consultation</td>
+                    <td>Scheduled</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MediVault. All rights reserved.</p>
+    </footer>
+
+    <script src="portal.js"></script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVault | Health Timeline</title>
+
+    <style>
+/* MEDIVAULT HEALTH TIMELINE PAGE */
+
+body.timeline-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #F0ECF8;
+    font-family: Arial, sans-serif;
+    color: #302744;
+    display: block;
+}
+
+.timeline-page header {
+    background: #FFFFFF;
+    padding: 22px 6%;
+    box-shadow: 0 3px 12px rgba(48,39,68,0.08);
+}
+
+.timeline-page main {
+    width: 88%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.timeline-page h1,
+.timeline-page h2,
+.timeline-page h3 {
+    color: #302744;
+}
+
+.timeline-page p {
+    color: #756B85;
+    line-height: 1.6;
+}
+
+.timeline-page .timeline {
+    margin-top: 30px;
+    padding-left: 25px;
+    border-left: 3px solid #087F8C;
+}
+
+.timeline-page .timeline-item {
+    background: #FFFFFF;
+    padding: 22px;
+    margin-bottom: 22px;
+    border: 1px solid #DED6EC;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(48,39,68,0.05);
+    position: relative;
+}
+
+.timeline-page .timeline-item::before {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #087F8C;
+    border-radius: 50%;
+    left: -34px;
+    top: 25px;
+}
+
+.timeline-page .timeline-item h3 {
+    margin-top: 0;
+}
+
+@media (max-width: 550px) {
+    .timeline-page main {
+        width: 90%;
+    }
+
+    .timeline-page .timeline-item {
+        padding: 17px;
+    }
+}
+</style>
+
+
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <h1>MediVault</h1>
+
+        <p>Your Personal Health Timeline</p>
+
+        <a href="dashboard.html">Back to Dashboard</a>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+
+            <h2>Health Timeline</h2>
+
+            <p>View your medical history and previous health records.</p>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h3>Medical History</h3>
+
+            <div class="timeline-item">
+
+                <h3>November 2026</h3>
+
+                <p><strong>Visit:</strong> General Health Check-up</p>
+
+                <p><strong>Doctor:</strong> Dr. Anjali Menon</p>
+
+                <p><strong>Notes:</strong> Routine health examination completed.</p>
+
+            </div>
+
+            <hr>
+
+            <div class="timeline-item">
+
+                <h3>August 2026</h3>
+
+                <p><strong>Visit:</strong> Dermatology Consultation</p>
+
+                <p><strong>Doctor:</strong> Dr. Rahul Nair</p>
+
+                <p><strong>Notes:</strong> Skin consultation and follow-up advice.</p>
+
+            </div>
+
+            <hr>
+
+            <div class="timeline-item">
+
+                <h3>May 2026</h3>
+
+                <p><strong>Visit:</strong> General Consultation</p>
+
+                <p><strong>Doctor:</strong> Dr. Meera Thomas</p>
+
+                <p><strong>Notes:</strong> General health assessment.</p>
+
+            </div>
+
+            <hr>
+
+            <div class="timeline-item">
+
+                <h3>August 2026</h3>
+
+                <p><strong>Visit:</strong> Cancer Treatment</p>
+
+                <p><strong>Doctor:</strong> Dr. Arjun Vinod</p>
+
+                <p><strong>Notes:</strong> Cancer related treatments.</p>
+
+            </div>
+
+            <hr>
+
+            <div class="timeline-item">
+
+                <h3>December 2026</h3>
+
+                <p><strong>Visit:</strong> Mental Consultation</p>
+
+                <p><strong>Doctor:</strong> Dr. Athul Ajayan</p>
+
+                <p><strong>Notes:</strong> Mentally related treatments and Consultation.</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MediVault. All rights reserved.</p>
+    </footer>
+
+    <script src="portal.js"></script>
+
+</body>
+
+</html>
+

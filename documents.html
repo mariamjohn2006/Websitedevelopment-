@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVault | Medical Documents</title>
+
+    <style>
+/* MEDICAL DOCUMENTS PAGE */
+
+body.documents-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #F0ECF8;
+    font-family: Arial, sans-serif;
+    color: #302744;
+    display: block;
+}
+
+.documents-page header {
+    background: #FFFFFF;
+    padding: 20px 6%;
+    box-shadow: 0 3px 12px rgba(48,39,68,0.08);
+}
+
+.documents-page main {
+    width: 90%;
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.documents-page h1,
+.documents-page h2 {
+    color: #302744;
+}
+
+.documents-page p {
+    color: #756B85;
+    line-height: 1.6;
+}
+
+.documents-page form {
+    background: #FFFFFF;
+    padding: 30px;
+    border: 1px solid #DED6EC;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(48,39,68,0.06);
+}
+
+.documents-page label {
+    display: block;
+    margin: 16px 0 8px;
+    color: #302744;
+    font-weight: bold;
+}
+
+.documents-page input,
+.documents-page select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #DED6EC;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.documents-page input[type="file"] {
+    background: #F8F6FC;
+}
+
+.documents-page button {
+    margin-top: 20px;
+    padding: 13px 24px;
+    background: #087F8C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.documents-page button:hover {
+    background: #06636D;
+}
+
+.documents-page .document-card {
+    background: #FFFFFF;
+    padding: 22px;
+    margin-top: 20px;
+    border: 1px solid #DED6EC;
+    border-radius: 12px;
+}
+
+@media(max-width: 550px) {
+    .documents-page form {
+        padding: 20px;
+    }
+}
+</style>
+
+
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <h1>MediVault</h1>
+
+        <p>Your Medical Documents</p>
+
+        <a href="dashboard.html">Back to Dashboard</a>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+
+            <h2>Reports and Documents</h2>
+
+            <p>Manage and access your medical reports in one place.</p>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h3>Upload Medical Document</h3>
+
+            <form id="documentForm">
+
+                <label for="documentName">Document Name</label>
+                <input
+                    type="text"
+                    id="documentName"
+                    placeholder="Enter document name"
+                    required
+                ><br><br><br><br>
+
+                <label for="documentType">Document Type</label>
+                <select id="documentType" required>
+
+                    <option value="">Select document type</option>
+                    <option value="Blood Test">Blood Test</option>
+                    <option value="X-Ray">X-Ray</option>
+                    <option value="Prescription">Prescription</option>
+                    <option value="Scan Report">Scan Report</option>
+                    <option value="Other">Other</option>
+
+                </select><br><br><br><br>
+
+                <label for="documentDate">Document Date</label>
+                <input
+                    type="date"
+                    id="documentDate"
+                    required
+                ><br><br><br><br>
+
+                <label for="documentFile">Choose File</label>
+                <input
+                    type="file"
+                    id="documentFile"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    required
+                ><br><br><br><br>
+
+                <button type="submit">Upload Document</button>
+
+            </form>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h3>My Medical Documents</h3>
+
+            <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                <tr>
+                    <th>Document Name</th>
+                    <th>Document Type</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>Blood Test Report</td>
+                    <td>Blood Test</td>
+                    <td>20 November 2026</td>
+                    <td>Available</td>
+                </tr>
+
+                <tr>
+                    <td>Chest X-Ray</td>
+                    <td>X-Ray</td>
+                    <td>15 October 2026</td>
+                    <td>Available</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MediVault. All rights reserved.</p>
+    </footer>
+
+    <script src="portal.js"></script>
+
+</body>
+
+</html>
+
