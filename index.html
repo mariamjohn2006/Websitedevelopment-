@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVault - Digital Health Management</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components.css">   
+    <link rel="stylesheet" href="layout.css">
+    
+</head>
+
+<body>
+       <div id="navbar"></div>
+
+    <div id="app">
+
+        <!-- Login Screen -->
+        <section id="auth-screen" class="auth-screen">
+
+            <form id="login-form" class="auth-card">
+
+                <div class="brand-mark">✚</div>
+
+                <h1>MediVault</h1>
+                <p>Your health records in one place.</p>
+
+                <label>Email Address</label>
+                <input type="email" id="login-email"
+                       placeholder="Enter email" required>
+
+                <label>Password</label>
+                <input type="password" id="login-password"
+                       placeholder="Enter password" required>
+
+                <label>Login As</label>
+                <select id="login-role">
+                    <option value="patient">Patient</option>
+                    <option value="doctor">Doctor</option>
+                    <option value="receptionist">Receptionist</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <button type="submit" class="btn primary full">
+                    Login
+                </button>
+
+                <p>
+                    New user?
+                    <button type="button" id="show-register"
+                            class="link-btn">
+                        Create Account
+                    </button>
+                </p>
+
+            </form>
+
+            <!-- Registration Form -->
+            <form id="register-form" class="auth-card hidden">
+
+                <h1>Create Account</h1>
+
+                <label>Full Name</label>
+                <input type="text" id="register-name" required>
+
+                <label>Email</label>
+                <input type="email" id="register-email" required>
+
+                <label>Password</label>
+                <input type="password" id="register-password"
+                       minlength="4" required>
+
+                <button type="submit" class="btn primary full">
+                    Register
+                </button>
+
+                <p>
+                    Already registered?
+                    <button type="button" id="show-login"
+                            class="link-btn">
+                        Login
+                    </button>
+                </p>
+
+            </form>
+
+        </section>
+
+        <!-- Main Workspace -->
+        <div id="workspace" class="workspace hidden">
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+
+                <div class="brand">
+                    ✚ MediVault
+                </div>
+
+                <div class="user-chip">
+                    <div class="avatar" id="user-avatar">P</div>
+
+                    <div>
+                        <strong id="user-name">Patient</strong>
+                        <small id="user-role">Patient</small>
+                    </div>
+                </div>
+
+                <nav id="main-nav"></nav>
+
+                <button id="logout-btn" class="btn logout">
+                    Logout
+                </button>
+
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-area">
+
+                <header class="topbar">
+
+                    <div>
+                        <span class="eyebrow">
+                            DIGITAL HEALTH MANAGEMENT
+                        </span>
+
+                        <h2 id="page-heading">Dashboard</h2>
+                    </div>
+
+                    <span id="today-date"></span>
+
+                </header>
+
+                <div id="page-content" class="page-content"></div>
+
+                <footer>
+                    © 2026 MediVault | Digital Health Management
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+    <script src="navigation.js"></script>
+
+</body>
+</html>
+

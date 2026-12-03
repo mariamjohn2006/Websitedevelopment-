@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediVault Registration</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+<section class="auth-screen">
+    <form class="auth-card" onsubmit="event.preventDefault(); alert('Registration submitted!');">
+
+        <div class="brand-mark">✚</div>
+
+        <h1>Create Account</h1>
+        <p>Join MediVault Today</p>
+
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" placeholder="Enter phone number" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Create password" required>
+
+        <label>Select Role</label>
+        <select required>
+            <option value="">Choose your role</option>
+            <option>Patient</option>
+            <option>Doctor</option>
+            <option>Receptionist</option>
+        </select>
+
+        <button type="submit" class="btn primary full">
+            Register
+        </button>
+
+        <p>Already have an account?</p>
+
+        <button type="button" class="link-btn"
+                onclick="window.location.href='index.html'">
+            Back to Login
+        </button>
+
+    <div class="auth-card">
+
+        <div class="brand-mark">✚</div>
+
+        <h1>Create Account</h1>
+        <p>Join MediVault Today</p>
+
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name">
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email">
+
+        <label>Phone Number</label>
+        <input type="tel" placeholder="Enter phone number">
+
+        <label>Password</label>
+        <input type="password" placeholder="Create password">
+
+        <label>Select Role</label>
+        <select>
+            <option value="">Choose your role</option>
+            <option>Patient</option>
+            <option>Doctor</option>
+            <option>Receptionist</option>
+        </select>
+
+        <button type="submit" class="btn primary full"
+                onclick="alert('Registration submitted!')">
+            Register
+        </button>
+
+        <p>Already have an account?</p>
+
+        <button type="submit" class="link-btn"
+                onclick="window.location.href='index.html'">
+            Back to Login
+        </button>
+
+    </div>
+</section>
+<script src="navigation.js"></script>
+
+</body>
+</html>
+

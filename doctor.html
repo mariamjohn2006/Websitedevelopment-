@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - MediVault</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+       <div id="navbar"></div>
+
+<main class="container">
+
+<input type="text" id="search-doctor" placeholder="Search doctor by name or phone">
+<select id="filter-specialty">
+  <option value="all">All Specialties</option>
+  <option value="General Medicine">General Medicine</option>
+  <option value="Pediatrics">Pediatrics</option>
+  <option value="Cardiology">Cardiology</option>
+</select>
+
+    <h1>Welcome, Doctor</h1>
+    <p class="muted">Patient Care Management</p>
+
+    <div class="auth-card">
+
+        <h3>Patient Records</h3>
+        <p>View patient information.</p>
+
+        <button class="btn"
+            onclick="window.location.href='health_timeline.html'">
+            View Health Timeline
+        </button>
+
+        <h3>Prescription Details</h3>
+        <p>Create and manage prescriptions.</p>
+
+        <button class="btn"
+            onclick="window.location.href='prescription.html'">
+            Manage Prescriptions
+        </button>
+
+        <h3>Medical Reports</h3>
+        <p>Access patient reports.</p>
+
+        <button class="btn"
+            onclick="window.location.href='reports.html'">
+            View Reports
+        </button>
+
+    </div>
+
+    <br>
+
+    <button class="btn"
+        onclick="window.location.href='index.html'">
+        Logout
+    </button>
+
+</main>
+<script src="navigation.js"></script>
+
+</body>
+</html>
+

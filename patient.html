@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - MediVault</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+<main class="container">
+
+    <h1>Welcome, Patient</h1>
+    <p class="muted">Your Personal Health Portal</p>
+
+    <div class="auth-card">
+
+        <h3>My Health Timeline</h3>
+        <p>View your medical history.</p>
+
+        <button class="btn"
+            onclick="window.location.href='health_timeline.html'">
+            View Timeline
+        </button>
+
+        <h3>My Prescriptions</h3>
+        <p>View prescription details.</p>
+
+        <button class="btn"
+            onclick="window.location.href='prescription.html'">
+            View Prescriptions
+        </button>
+
+        <h3>Medical Reports</h3>
+        <p>Access your medical reports.</p>
+
+        <button class="btn"
+            onclick="window.location.href='reports.html'">
+            View Reports
+        </button>
+
+    </div>
+
+    <br>
+
+    <button class="btn"
+        onclick="window.location.href='index.html'">
+        Logout
+    </button>
+
+</main>
+<script src="navigation.js"></script>
+
+</body>
+</html>
+

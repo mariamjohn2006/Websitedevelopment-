@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Details - MediVault</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+<main class="container">
+
+    <h1>Prescription Details</h1>
+    <p class="muted">Manage Patient Prescriptions</p>
+
+    <div class="auth-card">
+
+        <label>Patient Name</label>
+        <input type="text" placeholder="Enter patient name">
+
+        <label>Doctor Name</label>
+        <input type="text" placeholder="Enter doctor name">
+
+        <label>Medicine Name</label>
+        <input type="text" placeholder="Enter medicine name">
+
+        <label>Dosage</label>
+        <input type="text" placeholder="Enter dosage">
+
+        <label>Prescription Date</label>
+        <input type="date">
+
+        <label>Instructions</label>
+        <textarea placeholder="Enter instructions"></textarea>
+
+        <button class="btn"
+            onclick="alert('Prescription saved!')">
+            Save Prescription
+        </button>
+
+    </div>
+
+    <br>
+
+    <button class="btn"
+        onclick="window.location.href='dashboard.html'">
+        Back to Dashboard
+    </button>
+
+</main>
+<script src="navigation.js"></script>
+
+</body>
+</html>
+
