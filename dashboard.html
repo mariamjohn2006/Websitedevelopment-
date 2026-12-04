@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediVault - Admin Dashboard</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body class="dashboard-page">
+
+<header>
+    <h1>MediVault</h1>
+    <h2>Admin Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#doctors">New Doctors</a>
+    <a href="#staff">Staff</a>
+    <a href="#performance">Performance</a>
+</nav>
+
+<section id="overview">
+    <h2>Hospital Overview</h2>
+
+    <div class="dashboard">
+        <div class="card">
+            <h3>Total Doctors</h3>
+            <p>25</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Patients</h3>
+            <p>450</p>
+        </div>
+
+        <div class="card">
+            <h3>New Doctors</h3>
+            <p>5</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Appointments</h3>
+            <p>120</p>
+        </div>
+    </div>
+</section>
+
+<section id="doctors">
+    <h2>Recently Joined Doctors</h2>
+
+    <div class="card">
+        <p>Dr. Arun - Cardiologist</p>
+        <p>Dr. Meera - Dentist</p>
+        <p>Dr. Rahul - Neurologist</p>
+    </div>
+</section>
+<main>
+<section>
+    <h2>Add New Doctor</h2>
+
+    <form onsubmit="addDoctor(event)">
+        <input type="text" id="doctorName"
+            placeholder="Doctor Name" required>
+
+        <input type="email" id="doctorEmail"
+            placeholder="Doctor Email" required>
+
+        <input type="text" id="doctorSpecialization"
+            placeholder="Specialization" required>
+
+        <input type="tel" id="doctorPhone"
+            placeholder="Contact Number" required>
+
+        <button type="submit">Add Doctor</button>
+    </form>
+
+    <h3>Newly Added Doctors</h3>
+    <ul id="newDoctorList"></ul>
+</section>
+    </main>
+
+
+<section id="staff">
+    <h2>Hospital Staff</h2>
+    <div class="card">
+        <p>Doctors: 25</p>
+        <p>Receptionists: 8</p>
+        <p>Other Staff: 15</p>
+    </div>
+</section>
+
+<section id="performance">
+    <h2>Overall Performance</h2>
+
+    <div class="card">
+        <p>Appointment Completion: 90%</p>
+        <p>Patient Satisfaction: 95%</p>
+        <p>Hospital Efficiency: 92%</p>
+    </div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

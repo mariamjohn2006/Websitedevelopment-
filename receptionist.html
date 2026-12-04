@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediVault - Receptionist Dashboard</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body class="dashboard-page">
+
+<header>
+    <h1>MediVault</h1>
+    <h2>Receptionist Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<nav>
+    <a href="#appointments">Today's Appointments</a>
+    <a href="#patients">Patient Details</a>
+    <a href="#doctors">Available Doctors</a>
+    <a href="#manage">Manage Appointments</a>
+    <a href="#register">Register Patient</a>
+</nav>
+
+<section id="appointments">
+    <h2>Today's Appointments</h2>
+
+    <div class="card">
+        <p>Patient: Anu</p>
+        <p>Patient ID: P101</p>
+        <p>Doctor: Dr. Arun</p>
+        <p>Time: 10:00 AM</p>
+        <p>Status: Confirmed</p>
+    </div>
+
+    <div class="card">
+        <p>Patient: Rahul</p>
+        <p>Patient ID: P102</p>
+        <p>Doctor: Dr. Meera</p>
+        <p>Time: 11:30 AM</p>
+        <p>Status: Waiting</p>
+    </div>
+</section>
+
+<section id="patients">
+    <h2>Patient Details</h2>
+
+    <div class="card">
+        <p>Name: Anu</p>
+        <p>Patient ID: P101</p>
+        <p>Contact: 9876543210</p>
+    </div>
+</section>
+
+<section id="doctors">
+    <h2>Doctors Available Today</h2>
+
+    <div class="card">
+        <p>Dr. Arun - Cardiologist</p>
+        <p>Status: Available</p>
+    </div>
+
+    <div class="card">
+        <p>Dr. Meera - Dentist</p>
+        <p>Status: Available</p>
+    </div>
+</section>
+
+<section id="manage">
+    <h2>Appointment Management</h2>
+
+    <div class="card">
+        <p>Anu - 10:00 AM</p>
+        <button type="button">Confirmed</button>
+    </div>
+
+    <div class="card">
+        <p>Rahul - 11:30 AM</p>
+        <button type="button">Waiting</button>
+    </div>
+</section>
+
+<section id="register">
+    <h2>Register New Patient</h2>
+
+    <form onsubmit="registerPatient(event)">
+        <input type="text" placeholder="Patient Name" required>
+        <input type="number" placeholder="Age" min="1" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <button type="submit">Register Patient</button>
+    </form>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
+
