@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard | MediVault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-required-role="doctor">
+  <nav class="navbar">
+    <a href="doctor.html" class="brand">🩺 MediVault <span class="badge badge-teal">Doctor Portal</span></a>
+    <div class="nav-links">
+      <span>Dr. Priya Nair</span>
+      <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="grid-3" style="margin-bottom: 2rem;">
+      <div class="card"><h4>Today's Appointments</h4><p style="font-size: 1.8rem; font-weight: 700; color: var(--primary);">12</p></div>
+      <div class="card"><h4>Patients Checked In</h4><p style="font-size: 1.8rem; font-weight: 700; color: var(--success);">5</p></div>
+      <div class="card"><h4>Pending Reports Review</h4><p style="font-size: 1.8rem; font-weight: 700; color: var(--warning);">3</p></div>
+    </div>
+
+    <div class="grid-3" style="grid-template-columns: 1.4fr 1fr;">
+      <div class="card">
+        <h3>Today's Patient Queue</h3>
+        <table>
+          <thead><tr><th>Time</th><th>Patient</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>10:00 AM</td><td>Arjun Menon</td><td><span class="badge badge-teal">Checked In</span></td><td><button class="btn btn-primary" onclick="selectPatient('Arjun Menon')">Consult</button></td></tr>
+            <tr><td>10:30 AM</td><td>Meera Krishnan</td><td><span class="badge badge-amber">Waiting</span></td><td><button class="btn btn-outline" onclick="selectPatient('Meera Krishnan')">Consult</button></td></tr>
+            <tr><td>11:00 AM</td><td>Rahul Das</td><td><span class="badge badge-blue">Scheduled</span></td><td><button class="btn btn-outline" onclick="selectPatient('Rahul Das')">Consult</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Issue Digital Prescription</h3>
+        <form onsubmit="event.preventDefault(); alert('Prescription saved to patient MediVault!'); this.reset();">
+          <div class="form-group">
+            <label>Selected Patient</label>
+            <input type="text" id="rxPatientName" value="Arjun Menon" readonly>
+          </div>
+          <div class="form-group">
+            <label>Diagnosis / Notes</label>
+            <input type="text" required placeholder="e.g., Mild Hypertension">
+          </div>
+          <div class="form-group">
+            <label>Medications & Dosage</label>
+            <textarea rows="3" required placeholder="1. Tab Amlodipine 5mg (1-0-0) - 30 days"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Save & Send to Vault</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

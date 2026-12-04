@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard | MediVault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-required-role="patient">
+  <!-- Patient-Only Navbar: Only Patient links visible -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">🩺 MediVault <span class="badge badge-blue">Patient</span></a>
+    <div class="nav-links">
+      <a href="index.html">+ Book Appointment</a>
+      <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li><button id="btn-overview" class="active" onclick="switchTab('overview', this)">📊 Dashboard Overview</button></li>
+        <li><button id="btn-timeline" onclick="switchTab('timeline', this)">🕒 Health Timeline</button></li>
+        <li><button id="btn-prescriptions" onclick="switchTab('prescriptions', this)">💊 Prescriptions</button></li>
+        <li><button id="btn-reports" onclick="switchTab('reports', this)">📄 Report Documents</button></li>
+      </ul>
+    </aside>
+
+    <main class="dash-main">
+      <!-- Overview Tab -->
+      <section id="tab-overview" class="tab-section">
+        <h2>Welcome back, Arjun Menon</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">MediVault ID: MV-2026-8841 • Blood Group: O+</p>
+        <div class="grid-3" style="margin-bottom: 2rem;">
+          <div class="card"><h4>Upcoming Appointment</h4><p style="font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-top: 6px;">Dr. Priya Nair (Cardiology)</p><small>Tomorrow, 11:00 AM</small></div>
+          <div class="card"><h4>Active Prescriptions</h4><p style="font-size: 1.5rem; font-weight: 700; margin-top: 6px;">2 Active</p><small>Last updated 5 days ago</small></div>
+          <div class="card"><h4>Lab Reports</h4><p style="font-size: 1.5rem; font-weight: 700; margin-top: 6px;">4 Documents</p><small>All results verified</small></div>
+        </div>
+      </section>
+
+      <!-- Health Timeline Tab -->
+      <section id="tab-timeline" class="tab-section" style="display: none;">
+        <h2 style="margin-bottom: 1.5rem;">Chronological Health Timeline</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="badge badge-teal">Nov 28, 2026</span>
+            <h4 style="margin-top: 6px;">Complete Blood Count & Lipid Profile</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Uploaded by MediVault Diagnostics Lab. Cholesterol levels within normal range.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="badge badge-blue">Nov 15, 2026</span>
+            <h4 style="margin-top: 6px;">Cardiology Consultation — Dr. Priya Nair</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Routine blood pressure evaluation (118/78 mmHg). Prescribed Vitamin D3 supplements.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="badge badge-amber">Sep 04, 2026</span>
+            <h4 style="margin-top: 6px;">General Fever & Viral Checkup — Dr. Rohan Verma</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Recovered within 4 days. No follow-up required.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prescriptions Tab -->
+      <section id="tab-prescriptions" class="tab-section" style="display: none;">
+        <h2 style="margin-bottom: 1.5rem;">Prescription Details</h2>
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+            <div><h4>Dr. Priya Nair (Cardiologist)</h4><small style="color: var(--text-muted);">Issued: Nov 15, 2026 • Rx #RX-9921</small></div>
+            <button class="btn btn-outline" onclick="alert('Downloading Prescription PDF...')">Download Rx</button>
+          </div>
+          <table>
+            <thead><tr><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th></tr></thead>
+            <tbody>
+              <tr><td>Cholecalciferol (Vit D3)</td><td>60,000 IU</td><td>Once a week (After meal)</td><td>8 Weeks</td></tr>
+              <tr><td>Omega-3 Fatty Acids</td><td>1000 mg</td><td>1-0-1 (Morning & Night)</td><td>30 Days</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Report Documents Tab -->
+      <section id="tab-reports" class="tab-section" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2>Medical Report Documents</h2>
+          <button class="btn btn-primary" onclick="alert('File upload dialog triggered!')">+ Upload Report</button>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge badge-teal">Lab Report</span>
+            <h4 style="margin: 8px 0;">Full Body Blood Panel.pdf</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Date: Nov 28, 2026 • 1.4 MB</p>
+            <button class="btn btn-outline" style="width: 100%;" onclick="alert('Opening Blood Panel PDF...')">View Document</button>
+          </div>
+          <div class="card">
+            <span class="badge badge-blue">Imaging</span>
+            <h4 style="margin: 8px 0;">Chest X-Ray PA View.pdf</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Date: Aug 12, 2026 • 3.1 MB</p>
+            <button class="btn btn-outline" style="width: 100%;" onclick="alert('Opening X-Ray Report...')">View Document</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

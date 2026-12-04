@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receptionist Desk | MediVault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-required-role="receptionist">
+  <nav class="navbar">
+    <a href="receptionist.html" class="brand">🩺 MediVault <span class="badge badge-amber">Front Desk</span></a>
+    <div class="nav-links">
+      <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="grid-3" style="grid-template-columns: 1fr 1.5fr;">
+      <div class="card">
+        <h3 style="margin-bottom: 1rem;">Register Walk-In Appointment</h3>
+        <form onsubmit="addWalkIn(event)">
+          <div class="form-group"><label>Patient Name</label><input type="text" id="walkName" required></div>
+          <div class="form-group"><label>Assign Doctor</label>
+            <select id="walkDoc">
+              <option>Dr. Priya Nair (Cardiology)</option>
+              <option>Dr. Rohan Verma (General)</option>
+              <option>Dr. Ananya Roy (Dermatology)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Time Slot</label><input type="time" id="walkTime" required></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Add to Queue</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Live Appointment Desk</h3>
+        <table>
+          <thead><tr><th>Patient</th><th>Doctor</th><th>Time</th><th>Check-In Status</th></tr></thead>
+          <tbody id="receptionTable">
+            <tr><td>Arjun Menon</td><td>Dr. Priya Nair</td><td>10:00 AM</td><td><span class="badge badge-teal">Checked In</span></td></tr>
+            <tr><td>Meera Krishnan</td><td>Dr. Priya Nair</td><td>10:30 AM</td><td><button class="btn btn-primary" onclick="this.outerHTML='<span class=\'badge badge-teal\'>Checked In</span>'">Mark Arrived</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
