@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediVault | Digital Health Management Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-badge">+</span>
+      <div>
+        <h1>MediVault</h1>
+        <small>Digital Health & Records Portal</small>
+      </div>
+    </div>
+    <nav id="nav-links" class="nav-links"></nav>
+    <div id="user-session-bar" class="session-bar"></div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. ROLE LOGIN VIEW ==================== -->
+    <section id="view-login" class="view active">
+      <div class="login-wrapper">
+  <div class="card login-card">
+    <h2 id="auth-heading">Sign In to MediVault</h2>
+    <p class="muted" id="auth-subtext">Select your portal role and enter credentials to continue.</p>
+
+    <div class="role-tabs" id="login-role-tabs">
+      <button type="button" class="role-tab active" data-role="patient">Patient</button>
+      <button type="button" class="role-tab" data-role="doctor">Doctor</button>
+      <button type="button" class="role-tab" data-role="receptionist">Receptionist</button>
+      <button type="button" class="role-tab" data-role="admin">Admin</button>
+    </div>
+
+    <form id="login-form">
+      <input type="hidden" id="login-role" value="patient" />
+      <input type="hidden" id="auth-mode" value="login" />
+
+      <!-- Patient Name Field (shown in Sign Up mode) -->
+      <div id="patient-name-group" class="hidden">
+        <label>Patient Full Name
+          <input type="text" id="login-name" placeholder="e.g., Rahul Sharma" />
+        </label>
+        <label>Phone Number (Optional)
+          <input type="text" id="login-phone" placeholder="+91 98470 00000" />
+        </label>
+      </div>
+
+      <label>Email Address
+        <input type="email" id="login-email" value="patient@medivault.com" required />
+      </label>
+      <label>Password
+        <input type="password" id="login-password" value="123" required />
+      </label>
+
+      <button type="submit" id="auth-submit-btn" class="btn btn-primary full-width">Access Portal</button>
+    </form>
+
+    <!-- Toggle between Login and Patient Registration -->
+    <div id="patient-register-toggle" class="mt-1" style="text-align:center; font-size:0.88rem;">
+      <span id="toggle-prompt">New patient?</span>
+      <button type="button" class="btn-chip" onclick="toggleAuthMode()">Create Patient Account</button>
+    </div>
+
+    <div class="demo-credentials">
+      <strong>Quick-Fill Demo Accounts (Password: 123):</strong>
+      <div class="demo-buttons">
+        <button type="button" class="btn-chip" onclick="fillDemo('patient','patient@medivault.com')">Patient</button>
+        <button type="button" class="btn-chip" onclick="fillDemo('doctor','doctor@medivault.com')">Doctor</button>
+        <button type="button" class="btn-chip" onclick="fillDemo('receptionist','reception@medivault.com')">Receptionist</button>
+        <button type="button" class="btn-chip" onclick="fillDemo('admin','admin@medivault.com')">Admin</button>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. DOCTOR DISCOVERY & PROFILE ==================== -->
+    <section id="view-discovery" class="view">
+      <div class="section-header">
+        <h2>Find a Specialist</h2>
+        <p class="muted">Filter doctors by specialty, city/location, and weekday availability.</p>
+      </div>
+
+      <div class="card filter-bar">
+        <input type="text" id="filter-specialty" placeholder="Specialty (e.g., Cardiologist)" />
+        <select id="filter-location">
+          <option value="">All Locations</option>
+          <option value="Kochi">Kochi</option>
+          <option value="Trivandrum">Trivandrum</option>
+          <option value="Kozhikode">Kozhikode</option>
+        </select>
+        <select id="filter-availability">
+          <option value="">Any Day</option>
+          <option value="Mon">Monday</option>
+          <option value="Tue">Tuesday</option>
+          <option value="Wed">Wednesday</option>
+          <option value="Thu">Thursday</option>
+          <option value="Fri">Friday</option>
+          <option value="Sat">Saturday</option>
+        </select>
+        <button class="btn btn-primary" onclick="loadDoctors()">Search Doctors</button>
+      </div>
+
+      <div id="doctors-grid" class="grid-3"></div>
+    </section>
+
+    <!-- ==================== 3. DOCTOR PROFILE & SLOT BOOKING ==================== -->
+    <section id="view-booking" class="view">
+      <button class="btn btn-outline mb-1" onclick="switchView('view-discovery')">← Back to Doctors</button>
+      <div class="grid-2">
+        <div class="card" id="selected-doctor-profile"></div>
+
+        <div class="card">
+          <h3>Book Appointment Slot</h3>
+          <form id="booking-form">
+            <input type="hidden" id="book-doctor-id" />
+            <label>Select Date
+              <input type="date" id="book-date" required />
+            </label>
+            <label>Select Available Time Slot</label>
+            <div id="slot-selector" class="slot-grid"></div>
+            <input type="hidden" id="book-slot" required />
+
+            <label>Reason for Visit / Symptoms
+              <textarea id="book-reason" rows="3" placeholder="Briefly describe your symptoms or checkup purpose..." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary full-width">Confirm Appointment</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PATIENT DASHBOARD ==================== -->
+    <section id="view-patient" class="view">
+      <div class="section-header">
+        <h2>Patient Health Overview</h2>
+        <button class="btn btn-primary" onclick="switchView('view-discovery')">+ Book New Appointment</button>
+      </div>
+
+      <div class="stats-row" id="patient-stats"></div>
+
+      <div class="grid-2 mt-1">
+        <div class="card">
+          <h3>Upcoming & Recent Appointments</h3>
+          <div id="patient-appointments-list"></div>
+        </div>
+        <div class="card">
+          <h3>Active Prescriptions</h3>
+          <div id="patient-prescriptions-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HEALTH TIMELINE & PRESCRIPTIONS ==================== -->
+    <section id="view-timeline" class="view">
+      <div class="section-header">
+        <h2>Chronological Health Timeline</h2>
+        <p class="muted">Unified record of clinical visits, issued prescriptions, and diagnostic uploads.</p>
+      </div>
+      <div id="timeline-container" class="timeline"></div>
+    </section>
+
+    <!-- ==================== 6. MEDICAL DOCUMENTS VAULT ==================== -->
+    <section id="view-documents" class="view">
+      <div class="section-header">
+        <h2>Medical Document Vault</h2>
+        <p class="muted">Upload, filter, preview, and download lab reports and discharge summaries.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Upload New Record</h3>
+          <form id="document-upload-form">
+            <label>Document Title
+              <input type="text" id="doc-title" placeholder="e.g., Lipid Profile Blood Test" required />
+            </label>
+            <label>Category
+              <select id="doc-type" required>
+                <option value="Lab Report">Lab Report</option>
+                <option value="Prescription">Prescription</option>
+                <option value="Scan">Scan / X-Ray / MRI</option>
+                <option value="Discharge Summary">Discharge Summary</option>
+              </select>
+            </label>
+            <label>Select File (PDF, JPG, PNG, TXT)
+              <input type="file" id="doc-file" accept=".pdf,.png,.jpg,.jpeg,.txt" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Upload to Vault</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Filter & Manage Records</h3>
+          <div class="filter-inline">
+            <select id="doc-filter-type" onchange="loadDocuments()">
+              <option value="">All Categories</option>
+              <option value="Lab Report">Lab Report</option>
+              <option value="Prescription">Prescription</option>
+              <option value="Scan">Scan / X-Ray / MRI</option>
+              <option value="Discharge Summary">Discharge Summary</option>
+            </select>
+            <input type="date" id="doc-filter-date" onchange="loadDocuments()" />
+            <button class="btn btn-outline" onclick="resetDocFilters()">Reset</button>
+          </div>
+          <div id="documents-list" class="mt-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. DOCTOR DASHBOARD ==================== -->
+    <section id="view-doctor" class="view">
+      <div class="section-header">
+        <h2>Doctor Clinical Workstation</h2>
+        <p class="muted">Review patient schedules, inspect medical timelines, and issue prescriptions.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>My Patient Appointments</h3>
+          <div id="doctor-appointments-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Consultation Notes & E-Prescription</h3>
+          <form id="doctor-rx-form">
+            <label>Select Appointment
+              <select id="rx-appointment-select" required></select>
+            </label>
+            <label>Clinical Consultation Notes
+              <textarea id="rx-notes" rows="2" placeholder="Vitals, observations, and clinical findings..." required></textarea>
+            </label>
+            <label>Diagnosis
+              <input type="text" id="rx-diagnosis" placeholder="e.g., Acute Viral Pharyngitis" required />
+            </label>
+            <div class="grid-2">
+              <label>Medicine Name
+                <input type="text" id="rx-medicine" placeholder="e.g., Paracetamol 650mg" required />
+              </label>
+              <label>Dosage
+                <input type="text" id="rx-dosage" placeholder="e.g., 1-0-1" required />
+              </label>
+            </div>
+            <div class="grid-2">
+              <label>Duration
+                <input type="text" id="rx-duration" placeholder="e.g., 5 Days" required />
+              </label>
+              <label>Instructions
+                <input type="text" id="rx-instructions" value="Take after food" required />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Save Notes & Issue Prescription</button>
+          </form>
+
+          <hr class="divider" />
+          <h4>Selected Patient Medical History</h4>
+          <div id="doctor-patient-history" class="history-box">
+            <p class="muted">Select an appointment above to inspect patient timeline & reports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. RECEPTIONIST DASHBOARD ==================== -->
+    <section id="view-receptionist" class="view">
+      <div class="section-header">
+        <h2>Front-Desk Appointment Desk</h2>
+        <p class="muted">Manage clinic bookings, reschedule time slots, and handle cancellations.</p>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Slot</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reception-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 9. ADMIN DASHBOARD ==================== -->
+    <section id="view-admin" class="view">
+      <div class="section-header">
+        <h2>Hospital System Administration</h2>
+        <p class="muted">Manage doctors, patients, reception staff, and clinic directory.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Register User / Staff / Doctor</h3>
+          <form id="admin-create-user-form">
+            <label>Role
+              <select id="admin-role" onchange="toggleDoctorAdminFields()">
+                <option value="doctor">Doctor</option>
+                <option value="patient">Patient</option>
+                <option value="receptionist">Receptionist</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <label>Full Name
+              <input type="text" id="admin-name" required />
+            </label>
+            <div class="grid-2">
+              <label>Email
+                <input type="email" id="admin-email" required />
+              </label>
+              <label>Password
+                <input type="text" id="admin-password" value="123" required />
+              </label>
+            </div>
+            <label>Phone
+              <input type="text" id="admin-phone" placeholder="+91 98470 00000" />
+            </label>
+
+            <div id="admin-doctor-extra">
+              <div class="grid-2">
+                <label>Specialty
+                  <input type="text" id="admin-specialty" value="Orthopedics" />
+                </label>
+                <label>Location
+                  <input type="text" id="admin-location" value="Kochi" />
+                </label>
+              </div>
+              <div class="grid-2">
+                <label>Experience (Years)
+                  <input type="number" id="admin-exp" value="6" />
+                </label>
+                <label>Consultation Fee (₹)
+                  <input type="number" id="admin-fee" value="600" />
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">Create Account</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h3>Directory Management</h3>
+            <select id="admin-filter-role" onchange="loadAdminUsers()">
+              <option value="">All Roles</option>
+              <option value="doctor">Doctors</option>
+              <option value="patient">Patients</option>
+              <option value="receptionist">Receptionists</option>
+              <option value="admin">Admins</option>
+            </select>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Specialty / Email</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DOCUMENT PREVIEW MODAL -->
+  <div id="doc-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-doc-title">Document Preview</h3>
+        <button class="btn-chip" onclick="closeModal()">Close ✕</button>
+      </div>
+      <div id="modal-doc-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
